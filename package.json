@@ -1,0 +1,11 @@
+{
+    "name": "mern_template",
+    "version": "1.0.0",
+    "description": "",
+    "scripts": {
+        "format": "prettier --write ."
+    },
+    "devDependencies": {
+        "prettier": "^3.10.3"
+    }
+}
