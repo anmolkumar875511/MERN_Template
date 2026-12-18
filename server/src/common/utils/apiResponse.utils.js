@@ -3,23 +3,23 @@ class ApiResponse {
         return res.status(200).json({
             success: true,
             message: message,
-            data: data
+            data: data,
         });
-    };
+    }
 
     static created(res, message = 'Resource Created', data = null) {
         return res.status(201).json({
             success: true,
             message: message,
-            data: data
+            data: data,
         });
-    };
+    }
 
     static noContent(res, message = 'No Content Present') {
         return res.status(204).json({
             success: true,
-            message: message
-        })
+            message: message,
+        });
     }
 }
 

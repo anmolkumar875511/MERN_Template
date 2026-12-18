@@ -13,14 +13,14 @@ class ApiError extends Error {
     static unAuthorized(message = 'Unauthorized') {
         return new ApiError(401, message);
     }
-    
+
     static notFound(message = 'Resources Not Found') {
         return new ApiError(404, message);
     }
-    
-        static conflict(message = 'Conflict') {
-            return new ApiError(409, message);
-        }
+
+    static conflict(message = 'Conflict') {
+        return new ApiError(409, message);
+    }
 
     static forbidden(message = 'Forbidden') {
         return new ApiError(412, message);
