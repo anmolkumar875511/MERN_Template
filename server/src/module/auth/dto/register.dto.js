@@ -5,20 +5,20 @@ const registerSchema = Joi.object({
     fName: Joi.string()
         .trim()
         .min(2)
-        .max(20)
+        .max(50)
         .required()
-        .message('First name should be 2-20 characters long'),
+        .message('First name should be 2-50 characters long'),
     lName: Joi.string()
         .trim()
         .min(2)
-        .max(20)
-        .message('Last name shoulb be 2-20 characters long'),
-    email: Joi.string().email().min(5).max(25).lowercase(),
+        .max(50)
+        .message('Last name shoulb be 2-50 characters long'),
+    email: Joi.string().email().min(5).max(322).lowercase(),
     password: Joi.string()
         .min(8)
-        .max(32)
+        .max(66)
         .required()
-        .message('Pasword should be 8-32 characters long'),
+        .message('Pasword should be 8-66 characters long'),
     role: Joi.string().valid(ALL_ROLES).default(ALL_ROLES[0]),
 });
 
