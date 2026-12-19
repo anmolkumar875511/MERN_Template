@@ -6,4 +6,6 @@ const ROLES = {
     ADMIN: ALL_ROLES[1],
 };
 
-export { DB_NAME, ALL_ROLES, ROLES };
+const RESET_PASSWORD_TIME = 10;
+
+export { DB_NAME, ALL_ROLES, ROLES, RESET_PASSWORD_TIME };
