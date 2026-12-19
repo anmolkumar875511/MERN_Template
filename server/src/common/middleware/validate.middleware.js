@@ -1,17 +1,26 @@
 import ApiError from '../utils/apiError.utils.js';
 
-function validate(dtoSchema) {
-    return (req, res, next) => {
-        const { error, value } = dtoSchema.validate(req.body, {
+function validate(schema, source = 'body') {
+    return (req, _res, next) => {
+        const { error, value } = schema.validate(req[source], {
             abortEarly: false,
             stripUnknown: true,
+            errors: { wrap: { label: false } },
         });
 
         if (error) {
-            const errors = error.details.map((d) => d.message);
-            throw ApiError.badRequest(errors.join('; '));
+            const errors = error.details.map((d) => ({
+                field: d.path.join('.'),
+                message: d.message,
+            }));
+            throw ApiError.badRequest('Validation failed', errors);
         }
-        req.body = value;
+
+        if (source === 'query') {
+            req.validatedQuery = value;
+        } else {
+            req[source] = value;
+        }
         next();
     };
 }
