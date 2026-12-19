@@ -1,21 +1,21 @@
-const DB_NAME = 'Test';
+const API_PREFIX = '/api/v1';
 
-const ALL_ROLES = ['user', 'admin'];
-const ROLES = {
-    USER: ALL_ROLES[0],
-    ADMIN: ALL_ROLES[1],
-};
+const ROLES = Object.freeze({
+    USER: 'user',
+    ADMIN: 'admin',
+});
+const ALL_ROLES = Object.values(ROLES);
+
+const BCRYPT_SALT_ROUNDS = 12;
 
 const RESET_PASSWORD_TIME = 10;
-
-const EMAIL_SENDER = 'Anmol Kumar';
-const EMAIL_SENDER_ADDRESS = 'anmolkumar875511@gmail.com';
+const VERIFICATION_TOKEN_TIME = 24 * 60;
 
 export {
-    DB_NAME,
-    ALL_ROLES,
+    API_PREFIX,
     ROLES,
+    ALL_ROLES,
+    BCRYPT_SALT_ROUNDS,
     RESET_PASSWORD_TIME,
-    EMAIL_SENDER,
-    EMAIL_SENDER_ADDRESS,
+    VERIFICATION_TOKEN_TIME,
 };
