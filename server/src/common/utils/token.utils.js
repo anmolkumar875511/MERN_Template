@@ -1,24 +1,26 @@
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
+import env from '../config/env.config.js';
 
 function generateAccessToken(payload) {
-    return jwt.sign(payload, process.env.JWT_ACCESS_SECRET, {
-        expiresIn: process.env.JWT_ACCESS_EXPIRES_IN,
+    return jwt.sign(payload, env.JWT_ACCESS_SECRET, {
+        expiresIn: env.JWT_ACCESS_EXPIRES_IN,
     });
 }
 
 function generateRefreshToken(payload) {
-    return jwt.sign(payload, process.env.JWT_REFRESH_SECRET, {
-        expiresIn: process.env.JWT_REFRESH_EXPIRES_IN,
+    return jwt.sign(payload, env.JWT_REFRESH_SECRET, {
+        expiresIn: env.JWT_REFRESH_EXPIRES_IN,
+        jwtid: crypto.randomUUID(),
     });
 }
 
 function verifyAccessToken(token) {
-    return jwt.verify(token, process.env.JWT_ACCESS_SECRET);
+    return jwt.verify(token, env.JWT_ACCESS_SECRET);
 }
 
 function verifyRefreshToken(token) {
-    return jwt.verify(token, process.env.JWT_REFRESH_SECRET);
+    return jwt.verify(token, env.JWT_REFRESH_SECRET);
 }
 
 function generateVerificationToken() {
