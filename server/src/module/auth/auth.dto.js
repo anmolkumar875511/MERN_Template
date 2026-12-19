@@ -22,4 +22,30 @@ const registerSchema = Joi.object({
     role: Joi.string().valid(ALL_ROLES).default(ALL_ROLES[0]),
 });
 
-export default registerSchema;
+const loginSchema = Joi.object({
+    email: Joi.string().email().min(5).max(322).lowercase(),
+    password: Joi.string()
+        .min(8)
+        .max(66)
+        .required()
+        .message('Pasword should be 8-66 characters long'),
+});
+
+const forgotPasswordSchema = Joi.object({
+    email: Joi.string().email().min(5).max(322).lowercase(),
+});
+
+const resetPasswordSchema = Joi.object({
+    password: Joi.string()
+        .min(8)
+        .max(66)
+        .required()
+        .message('Pasword should be 8-66 characters long'),
+});
+
+export {
+    registerSchema,
+    loginSchema,
+    forgotPasswordSchema,
+    resetPasswordSchema,
+};
