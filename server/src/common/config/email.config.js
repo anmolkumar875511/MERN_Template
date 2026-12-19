@@ -1,5 +1,6 @@
-import nodemailer from "nodemailer";
-import ApiError from "../utils/apiError.utils.js";
+import nodemailer from 'nodemailer';
+import ApiError from '../utils/apiError.utils.js';
+import { EMAIL_SENDER, EMAIL_SENDER_ADDRESS } from './constants.config.js';
 
 const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST,
@@ -11,12 +12,32 @@ const transporter = nodemailer.createTransport({
     },
 });
 
-async function sendMail(message) {
+async function sendVerificationEmail(to, token) {
     try {
-        await transporter.sendMail(message);
+        await transporter.sendMail({
+            from: `"${EMAIL_SENDER}", ${EMAIL_SENDER_ADDRESS} `,
+            to: `${to}`,
+            subject: 'Verification Email',
+            text: `Verification token: ${token}`,
+            html: `<b>Verification token: ${token}</b>`,
+        });
     } catch (err) {
-        throw ApiError.serverError('Email not sent')
+        throw ApiError.serverError('Email not sent');
     }
-};
+}
 
-export default sendMail;
+async function sendResetPasswordEmail(to, token) {
+    try {
+        await transporter.sendMail({
+            from: `"${EMAIL_SENDER}", ${EMAIL_SENDER_ADDRESS} `,
+            to: `${to}`,
+            subject: 'Reset Password Email',
+            text: `Reset Password token: ${token}`,
+            html: `<b>Reset Password token: ${token}</b>`,
+        });
+    } catch (err) {
+        throw ApiError.serverError('Email not sent');
+    }
+}
+
+export { sendVerificationEmail, sendResetPasswordEmail };

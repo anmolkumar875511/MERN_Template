@@ -2,6 +2,7 @@ import User from './auth.model.js';
 import ApiError from '../../common/utils/apiError.utils.js';
 import * as tokenServices from '../../common/utils/token.utils.js';
 import { RESET_PASSWORD_TIME } from '../../common/config/constants.config.js';
+import * as emailService from '../../common/config/email.config.js';
 
 async function register({ fName, lName, email, password, role }) {
     const alreadyExistedUser = await User.findOne({ email });
@@ -20,7 +21,7 @@ async function register({ fName, lName, email, password, role }) {
         verificationToken: hashedToken,
     });
 
-    // Send email for verification
+    await emailService.sendVerificationEmail(email, token);
 
     return {
         fName: user.fName,
@@ -118,7 +119,7 @@ async function forgotPassword({ email }) {
         Date.now() + RESET_PASSWORD_TIME * 60 * 1000;
     await user.save();
 
-    // Send email to reset password
+    await emailService.sendResetPasswordEmail(email, resetToken);
 
     return;
 }

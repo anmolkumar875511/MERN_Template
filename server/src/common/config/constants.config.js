@@ -8,4 +8,14 @@ const ROLES = {
 
 const RESET_PASSWORD_TIME = 10;
 
-export { DB_NAME, ALL_ROLES, ROLES, RESET_PASSWORD_TIME };
+const EMAIL_SENDER = 'Anmol Kumar';
+const EMAIL_SENDER_ADDRESS = 'anmolkumar875511@gmail.com';
+
+export {
+    DB_NAME,
+    ALL_ROLES,
+    ROLES,
+    RESET_PASSWORD_TIME,
+    EMAIL_SENDER,
+    EMAIL_SENDER_ADDRESS,
+};
