@@ -42,6 +42,11 @@ async function resetPassword(req, res) {
     ApiResponse.ok(res, 'Password reset success', user);
 }
 
+async function getMe(req, res) {
+    const user = await service.getMe(req.user.id);
+    ApiError.ok(res, 'User fetched success', user);
+}
+
 export {
     register,
     login,
@@ -50,4 +55,5 @@ export {
     refresh,
     forgotPassword,
     resetPassword,
+    getMe,
 };

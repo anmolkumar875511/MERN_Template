@@ -143,6 +143,14 @@ async function resetPassword(token, { password }) {
     };
 }
 
+async function getMe(id) {
+    const user = await User.findById(id);
+    if (!user) {
+        throw ApiError.notFound('No user found');
+    }
+    return user;
+}
+
 export {
     register,
     login,
@@ -151,4 +159,5 @@ export {
     refresh,
     forgotPassword,
     resetPassword,
+    getMe,
 };
