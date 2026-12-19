@@ -1,11 +1,25 @@
 import mongoose from 'mongoose';
-import { DB_NAME } from './constants.config.js';
+import env from './env.config.js';
+import logger from './logger.config.js';
+
+mongoose.connection.on('disconnected', () =>
+    logger.warn('MongoDB disconnected')
+);
+mongoose.connection.on('reconnected', () => logger.info('MongoDB reconnected'));
+mongoose.connection.on('error', (err) =>
+    logger.error({ err }, 'MongoDB error')
+);
 
 async function connectDB() {
-    const connection = await mongoose.connect(
-        `${process.env.MONGODB_URI}/${DB_NAME}`
-    );
-    console.log('[DB Connected] Collection name:', connection.connection.name);
+    const { connection } = await mongoose.connect(env.MONGODB_URI, {
+        dbName: env.DB_NAME,
+        serverSelectionTimeoutMS: 5000,
+    });
+    logger.info(`MongoDB connected (database: ${connection.name})`);
 }
 
-export default connectDB;
+async function disconnectDB() {
+    await mongoose.disconnect();
+}
+
+export { connectDB, disconnectDB };
