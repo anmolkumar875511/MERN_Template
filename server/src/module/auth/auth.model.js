@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
-import { ALL_ROLES } from '../../common/config/constants.config.js';
+import {
+    ROLES,
+    ALL_ROLES,
+    BCRYPT_SALT_ROUNDS,
+} from '../../common/config/constants.config.js';
 
 const userSchema = new mongoose.Schema(
     {
@@ -23,38 +27,57 @@ const userSchema = new mongoose.Schema(
             required: [true, 'Email is required'],
             minlength: 5,
             maxlength: 322,
-            unique: [true, 'Email must be unique'],
+            unique: true,
             lowercase: true,
         },
         password: {
             type: String,
             required: [true, 'Password is required'],
             minlength: 8,
-            maxlength: 66,
             select: false,
         },
         role: {
             type: String,
             enum: ALL_ROLES,
-            default: ALL_ROLES[0],
+            default: ROLES.USER,
         },
-        isVerified: { type: Boolean, default: false, select: false },
-        verificationToken: { type: String, select: false },
+        isVerified: { type: Boolean, default: false },
+        verificationToken: {
+            type: String,
+            select: false,
+            index: { sparse: true },
+        },
+        verificationTokenExpires: { type: Date, select: false },
         refreshToken: { type: String, select: false },
-        resetPasswordToken: { type: String, select: false },
+        resetPasswordToken: {
+            type: String,
+            select: false,
+            index: { sparse: true },
+        },
         resetPasswordTokenExpires: { type: Date, select: false },
     },
     {
         timestamps: true,
+        toJSON: {
+            transform(_doc, ret) {
+                ret.id = ret._id;
+                delete ret._id;
+                delete ret.__v;
+                delete ret.password;
+                delete ret.verificationToken;
+                delete ret.verificationTokenExpires;
+                delete ret.refreshToken;
+                delete ret.resetPasswordToken;
+                delete ret.resetPasswordTokenExpires;
+                return ret;
+            },
+        },
     }
 );
 
-userSchema.pre('save', async function (next) {
-    if (!this.isModified('password')) {
-        next();
-    }
-    this.password = await bcrypt.hash(this.password, 12);
-    next();
+userSchema.pre('save', async function () {
+    if (!this.isModified('password')) return;
+    this.password = await bcrypt.hash(this.password, BCRYPT_SALT_ROUNDS);
 });
 
 userSchema.methods.comparePassword = function (password) {
